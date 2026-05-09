@@ -29,6 +29,7 @@ pub mod fraction {
     mod fraction_f64;
     pub(super) mod fraction_struct;
     mod maybe_exact;
+    mod numerator;
     mod one;
     mod one_minus;
     mod random;
@@ -39,6 +40,7 @@ pub mod fraction {
     mod to_native;
     mod zero;
 
+    pub use numerator::Numerator;
     pub use choose_randomly::FractionRandomCache;
     pub use choose_randomly::FractionRandomCacheEnum;
     pub use choose_randomly::FractionRandomCacheExact;
