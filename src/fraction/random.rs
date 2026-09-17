@@ -11,7 +11,7 @@ use malachite::{
         num::basic::traits::{One, Zero},
         random::Seed,
     },
-    rational::random::random_rational_range,
+    rational::rational::random::random_rational_range,
 };
 use rand::Rng;
 
