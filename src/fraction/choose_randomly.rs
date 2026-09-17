@@ -1,9 +1,3 @@
-use anyhow::{Context, Result, anyhow};
-use malachite::{
-    Natural, base::random::Seed, natural::random::random_naturals_less_than, rational::Rational,
-};
-use rand::{Rng, RngCore};
-
 use crate::{
     ebi_number::{ChooseRandomly, Zero},
     exact::{MaybeExact, is_exact_globally},
@@ -11,6 +5,14 @@ use crate::{
         fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
     },
 };
+use anyhow::{Context, Result, anyhow};
+use malachite::{
+    Natural,
+    base::{num::basic::traits::One as _, random::Seed},
+    natural::random::random_naturals_less_than,
+    rational::Rational,
+};
+use rand::{Rng, RngCore};
 
 #[cfg(any(
     all(
@@ -75,11 +77,11 @@ impl ChooseRandomly for FractionEnum {
                 .max()
                 .unwrap();
             //Generate a random value with the number of bits of the highest denominator. Repeat until this value is <= the max denominator.
-            let rand_val = random_naturals_less_than(seed, max_denom.clone())
+            let rand_val = random_naturals_less_than(seed, &max_denom + Natural::ONE)
                 .next()
                 .unwrap();
             //create the fraction from the random nominator and the max denominator
-            FractionEnum::Exact(Rational::from(rand_val) / Rational::from(max_denom.clone()))
+            FractionEnum::Exact(Rational::from(rand_val) / Rational::from(max_denom))
         } else {
             //approximate mode
             FractionEnum::Approx(rng.random_range(0.0..=1.0))
@@ -172,7 +174,7 @@ impl ChooseRandomly for FractionEnum {
                     //strategy: the highest denominator determines how much precision we need
 
                     //Generate a random value with the number of bits of the highest denominator. Repeat until this value is <= the max denominator.
-                    let rand_val = random_naturals_less_than(seed, highest_denom.clone())
+                    let rand_val = random_naturals_less_than(seed, highest_denom + &Natural::ONE)
                         .next()
                         .unwrap();
 
@@ -240,11 +242,11 @@ impl ChooseRandomly for FractionExact {
                 .max()
                 .unwrap();
             //Generate a random value with the number of bits of the highest denominator. Repeat until this value is <= the max denominator.
-            let rand_val = random_naturals_less_than(seed, max_denom.clone())
+            let rand_val = random_naturals_less_than(seed, &max_denom + Natural::ONE)
                 .next()
                 .unwrap();
             //create the fraction from the random nominator and the max denominator
-            FractionExact(Rational::from(rand_val) / Rational::from(max_denom.clone()))
+            FractionExact(Rational::from(rand_val) / Rational::from(max_denom))
         };
 
         let mut cum_prob = FractionExact::zero();
@@ -297,7 +299,7 @@ impl ChooseRandomly for FractionExact {
             //strategy: the highest denominator determines how much precision we need
 
             //Generate a random value with the number of bits of the highest denominator. Repeat until this value is <= the max denominator.
-            let rand_val = random_naturals_less_than(seed, cache.highest_denom.clone())
+            let rand_val = random_naturals_less_than(seed, &cache.highest_denom + Natural::ONE)
                 .next()
                 .unwrap();
 
