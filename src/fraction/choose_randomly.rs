@@ -27,6 +27,7 @@ pub type FractionRandomCache = FractionRandomCacheF64;
 #[cfg(all(feature = "exactarithmetic", not(feature = "approximatearithmetic")))]
 pub type FractionRandomCache = FractionRandomCacheExact;
 
+#[derive(Debug)]
 pub enum FractionRandomCacheEnum {
     Exact(Vec<Rational>, Natural),
     Approx(Vec<f64>),
@@ -197,6 +198,7 @@ impl ChooseRandomly for FractionEnum {
     }
 }
 
+#[derive(Debug)]
 pub struct FractionRandomCacheExact {
     cumulative_probabilities: Vec<FractionExact>,
     highest_denom: Natural,
@@ -309,6 +311,7 @@ impl ChooseRandomly for FractionExact {
     }
 }
 
+#[derive(Debug)]
 pub struct FractionRandomCacheF64 {
     cumulative_probabilities: Vec<FractionF64>,
 }
