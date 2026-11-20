@@ -100,7 +100,7 @@ impl MulAssign<FractionEnum> for LogPolynomialEnum {
 
 impl MulAssign<&FractionEnum> for LogPolynomialEnum {
     fn mul_assign(&mut self, rhs: &FractionEnum) {
-        if self.matches_fraction(&rhs) {
+        if self.matches_fraction(rhs) {
             match (self, rhs) {
                 (LogPolynomialEnum::Approx(lp), FractionEnum::Approx(f)) => lp.mul_assign(f),
                 (LogPolynomialEnum::Exact(lp), FractionEnum::Exact(f)) => lp.mul_assign(f),

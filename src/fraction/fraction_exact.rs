@@ -349,18 +349,16 @@ where
 {
     fn add_assign(&mut self, rhs: T) {
         let rhs = rhs.borrow();
-        match (self, rhs) {
-            (FractionExact(x), FractionExact(y)) => x.add_assign(y),
-        }
+        let (FractionExact(x), FractionExact(y)) = (self, rhs);
+        x.add_assign(y)
     }
 }
 
 impl AddAssign<&Arc<FractionExact>> for FractionExact {
     fn add_assign(&mut self, rhs: &Arc<FractionExact>) {
         let rhs = rhs.borrow();
-        match (self, rhs) {
-            (FractionExact(x), FractionExact(y)) => x.add_assign(y),
-        }
+        let (FractionExact(x), FractionExact(y)) = (self, rhs);
+        x.add_assign(y)
     }
 }
 
@@ -370,9 +368,8 @@ where
 {
     fn sub_assign(&mut self, rhs: T) {
         let rhs = rhs.borrow();
-        match (self, rhs) {
-            (FractionExact(x), FractionExact(y)) => x.sub_assign(y),
-        }
+        let (FractionExact(x), FractionExact(y)) = (self, rhs);
+        x.sub_assign(y)
     }
 }
 
@@ -382,9 +379,8 @@ where
 {
     fn mul_assign(&mut self, rhs: T) {
         let rhs = rhs.borrow();
-        match (self, rhs) {
-            (FractionExact(x), FractionExact(y)) => x.mul_assign(y),
-        }
+        let (FractionExact(x), FractionExact(y)) = (self, rhs);
+        x.mul_assign(y)
     }
 }
 
@@ -394,9 +390,8 @@ where
 {
     fn div_assign(&mut self, rhs: T) {
         let rhs = rhs.borrow();
-        match (self, rhs) {
-            (FractionExact(x), FractionExact(y)) => x.div_assign(y),
-        }
+        let (FractionExact(x), FractionExact(y)) = (self, rhs);
+        x.div_assign(y)
     }
 }
 
@@ -408,7 +403,7 @@ impl Neg for FractionExact {
     }
 }
 
-impl<'a> Neg for &'a FractionExact {
+impl Neg for &FractionExact {
     type Output = FractionExact;
 
     fn neg(self) -> Self::Output {
@@ -420,9 +415,8 @@ impl<'a> Neg for &'a FractionExact {
 
 impl PartialEq for FractionExact {
     fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (FractionExact(x), FractionExact(y)) => x == y,
-        }
+        let (FractionExact(x), FractionExact(y)) = (self, other);
+        x == y
     }
 }
 
@@ -433,9 +427,7 @@ impl PartialOrd for FractionExact {
      * Note that exact and approximate should not be compared.
      */
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        match (self, other) {
-            (FractionExact(x), FractionExact(y)) => x.partial_cmp(y),
-        }
+        Some(self.cmp(other))
     }
 }
 

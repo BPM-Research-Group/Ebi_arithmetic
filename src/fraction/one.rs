@@ -1,11 +1,11 @@
-use malachite::{base::num::basic::traits::One as MOne, rational::Rational, Integer, Natural};
+use malachite::{Integer, Natural, base::num::basic::traits::One as MOne, rational::Rational};
 
 use crate::{
     ebi_number::One,
     exact::is_exact_globally,
     fraction::{
-        fraction::EPSILON, fraction_enum::FractionEnum, fraction_exact::FractionExact,
-        fraction_f64::FractionF64,
+        fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
+        fraction_struct::EPSILON,
     },
 };
 

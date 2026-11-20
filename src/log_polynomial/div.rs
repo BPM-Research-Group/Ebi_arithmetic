@@ -83,7 +83,7 @@ impl DivAssign<FractionEnum> for LogPolynomialEnum {
 
 impl DivAssign<&FractionEnum> for LogPolynomialEnum {
     fn div_assign(&mut self, rhs: &FractionEnum) {
-        if self.matches_fraction(&rhs) {
+        if self.matches_fraction(rhs) {
             match (self, rhs) {
                 (LogPolynomialEnum::Approx(lp), FractionEnum::Approx(f)) => lp.div_assign(f),
                 (LogPolynomialEnum::Exact(lp), FractionEnum::Exact(f)) => lp.div_assign(f),

@@ -121,7 +121,7 @@ impl Sqrt for Rational {
         }
 
         let mut x = if *self >= Rational::ONE {
-            calc_seed(&self)
+            calc_seed(self)
         } else {
             // Because the value is less than one, I can't use the trick above
             // directly.  Instead, I'm going to find the reciprocal, and then do the
@@ -145,8 +145,8 @@ impl Sqrt for Rational {
             ((value - (x * x)) / (x * two)).abs()
         }
 
-        while calc_approx_error(&self, &x) > epsilon {
-            x = calc_next_x(&self, x);
+        while calc_approx_error(self, &x) > epsilon {
+            x = calc_next_x(self, x);
         }
 
         Ok(x)
@@ -165,7 +165,7 @@ fn sqrt_search(low: &Natural, high: &Natural, n: &Natural) -> Natural {
             return sqrt_search(low, &(mid - Natural::ONE), n);
         }
     }
-    return low.clone();
+    low.clone()
 }
 
 #[cfg(test)]

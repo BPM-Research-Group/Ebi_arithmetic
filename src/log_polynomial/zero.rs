@@ -43,14 +43,14 @@ impl Zero for LogPolynomialEnum {
         match self {
             LogPolynomialEnum::Approx(log_polynomial_f64) => log_polynomial_f64.is_zero(),
             LogPolynomialEnum::Exact(log_polynomial_exact) => log_polynomial_exact.is_zero(),
-            LogPolynomialEnum::CannotCombineExactAndApprox => false
+            LogPolynomialEnum::CannotCombineExactAndApprox => false,
         }
     }
 }
 
 #[cfg(test)]
 pub mod tests {
-    use crate::{Zero, log_polynomial::log_polynomial::LogPolynomial};
+    use crate::{Zero, log_polynomial::log_polynomial_struct::LogPolynomial};
 
     #[test]
     fn zero() {

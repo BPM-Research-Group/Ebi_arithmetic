@@ -2,7 +2,7 @@ use crate::{
     One, Signed,
     ebi_matrix::EbiMatrix,
     ebi_number::Zero,
-    fraction::{fraction::EPSILON, fraction_f64::FractionF64},
+    fraction::{fraction_f64::FractionF64, fraction_struct::EPSILON},
     pop_front_columns, push_columns,
 };
 use anyhow::{Error, Result, anyhow};

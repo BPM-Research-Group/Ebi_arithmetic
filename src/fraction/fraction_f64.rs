@@ -20,9 +20,9 @@ use malachite::{
     rational::Rational,
 };
 
-use crate::{ebi_number::Zero, fraction::fraction::EPSILON};
+use crate::{ebi_number::Zero, fraction::fraction_struct::EPSILON};
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct FractionF64(pub(crate) f64);
 
 impl FractionF64 {
@@ -34,17 +34,10 @@ impl FractionF64 {
     }
 }
 
-impl Default for FractionF64 {
-    fn default() -> Self {
-        Self(Default::default())
-    }
-}
-
 impl PartialEq for FractionF64 {
     fn eq(&self, other: &Self) -> bool {
-        match (self, other) {
-            (FractionF64(l0), FractionF64(r0)) => l0 - EPSILON <= *r0 && *r0 <= l0 + EPSILON,
-        }
+        let (FractionF64(l0), FractionF64(r0)) = (self, other);
+        l0 - EPSILON <= *r0 && *r0 <= l0 + EPSILON
     }
 }
 
@@ -127,7 +120,7 @@ impl Eq for FractionF64 {}
 
 impl PartialOrd for FractionF64 {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        self.0.partial_cmp(&other.0)
+        Some(self.cmp(other))
     }
 }
 
@@ -191,7 +184,7 @@ impl Neg for FractionF64 {
     }
 }
 
-impl<'a> Neg for &'a FractionF64 {
+impl Neg for &FractionF64 {
     type Output = FractionF64;
 
     fn neg(self) -> Self::Output {

@@ -1,7 +1,9 @@
 use crate::{
     ebi_number::Zero,
     exact::is_exact_globally,
-    fraction::{fraction::EPSILON, fraction_exact::FractionExact, fraction_f64::FractionF64},
+    fraction::{
+        fraction_exact::FractionExact, fraction_f64::FractionF64, fraction_struct::EPSILON,
+    },
 };
 use anyhow::Error;
 use malachite::{
@@ -35,11 +37,11 @@ impl FractionEnum {
      * Returns whether the two given fractions are either both exact or both approximate
      */
     pub(crate) fn matches(&self, rhs: &Self) -> bool {
-        match (self, rhs) {
-            (FractionEnum::Exact(_), FractionEnum::Exact(_)) => true,
-            (FractionEnum::Approx(_), FractionEnum::Approx(_)) => true,
-            _ => false,
-        }
+        matches!(
+            (self, rhs),
+            (FractionEnum::Exact(_), FractionEnum::Exact(_))
+                | (FractionEnum::Approx(_), FractionEnum::Approx(_))
+        )
     }
 
     /// Return the binomial coefficient of `n` and `k`, that is, "`n` choose `k`".
@@ -92,7 +94,7 @@ impl From<Arc<FractionEnum>> for FractionEnum {
     fn from(value: Arc<FractionEnum>) -> Self {
         match value.as_ref() {
             FractionEnum::Exact(f) => FractionEnum::Exact(f.clone()),
-            FractionEnum::Approx(f) => FractionEnum::Approx(f.clone()),
+            FractionEnum::Approx(f) => FractionEnum::Approx(*f),
             FractionEnum::CannotCombineExactAndApprox => FractionEnum::CannotCombineExactAndApprox,
         }
     }
@@ -102,7 +104,7 @@ impl From<&Arc<FractionEnum>> for FractionEnum {
     fn from(value: &Arc<FractionEnum>) -> Self {
         match value.as_ref() {
             FractionEnum::Exact(f) => FractionEnum::Exact(f.clone()),
-            FractionEnum::Approx(f) => FractionEnum::Approx(f.clone()),
+            FractionEnum::Approx(f) => FractionEnum::Approx(*f),
             FractionEnum::CannotCombineExactAndApprox => FractionEnum::CannotCombineExactAndApprox,
         }
     }
@@ -194,7 +196,7 @@ where
     fn add_assign(&mut self, rhs: T) {
         let rhs = rhs.borrow();
 
-        if self.matches(&rhs) {
+        if self.matches(rhs) {
             match (self, rhs) {
                 (FractionEnum::Exact(x), FractionEnum::Exact(y)) => x.add_assign(y),
                 (FractionEnum::Approx(x), FractionEnum::Approx(y)) => x.add_assign(y),
@@ -210,7 +212,7 @@ impl AddAssign<&Arc<FractionEnum>> for FractionEnum {
     fn add_assign(&mut self, rhs: &Arc<FractionEnum>) {
         let rhs = rhs.borrow();
 
-        if self.matches(&rhs) {
+        if self.matches(rhs) {
             match (self, rhs) {
                 (FractionEnum::Exact(x), FractionEnum::Exact(y)) => x.add_assign(y),
                 (FractionEnum::Approx(x), FractionEnum::Approx(y)) => x.add_assign(y),
@@ -252,7 +254,7 @@ where
 {
     fn sub_assign(&mut self, rhs: T) {
         let rhs = rhs.borrow();
-        if self.matches(&rhs) {
+        if self.matches(rhs) {
             match (self, rhs) {
                 (FractionEnum::Exact(x), FractionEnum::Exact(y)) => x.sub_assign(y),
                 (FractionEnum::Approx(x), FractionEnum::Approx(y)) => x.sub_assign(y),
@@ -294,7 +296,7 @@ where
 {
     fn mul_assign(&mut self, rhs: T) {
         let rhs = rhs.borrow();
-        if self.matches(&rhs) {
+        if self.matches(rhs) {
             match (self, rhs) {
                 (FractionEnum::Exact(x), FractionEnum::Exact(y)) => x.mul_assign(y),
                 (FractionEnum::Approx(x), FractionEnum::Approx(y)) => x.mul_assign(y),
@@ -336,7 +338,7 @@ where
 {
     fn div_assign(&mut self, rhs: T) {
         let rhs = rhs.borrow();
-        if self.matches(&rhs) {
+        if self.matches(rhs) {
             match (self, rhs) {
                 (FractionEnum::Exact(x), FractionEnum::Exact(y)) => x.div_assign(y),
                 (FractionEnum::Approx(x), FractionEnum::Approx(y)) => x.div_assign(y),
@@ -360,7 +362,7 @@ impl Neg for FractionEnum {
     }
 }
 
-impl<'a> Neg for &'a FractionEnum {
+impl Neg for &FractionEnum {
     type Output = FractionEnum;
 
     fn neg(self) -> Self::Output {
@@ -386,11 +388,7 @@ impl Eq for FractionEnum {}
 
 impl PartialOrd for FractionEnum {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        match (self, other) {
-            (FractionEnum::Exact(x), FractionEnum::Exact(y)) => x.partial_cmp(y),
-            (FractionEnum::Approx(x), FractionEnum::Approx(y)) => x.partial_cmp(y),
-            _ => None,
-        }
+        Some(self.cmp(other))
     }
 }
 

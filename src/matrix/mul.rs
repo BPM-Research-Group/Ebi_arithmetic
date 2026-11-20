@@ -223,7 +223,7 @@ impl Mul<&FractionMatrixEnum> for &Vec<FractionEnum> {
 #[cfg(test)]
 mod tests {
 
-    use crate::{EbiMatrix, MaybeExact, fraction::fraction::Fraction};
+    use crate::{EbiMatrix, MaybeExact, fraction::fraction_struct::Fraction};
     use crate::{
         f,
         fraction::{fraction_exact::FractionExact, fraction_f64::FractionF64},

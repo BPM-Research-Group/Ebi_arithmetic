@@ -163,7 +163,7 @@ impl SubAssign for LogPolynomialEnum {
 
 impl SubAssign<&LogPolynomialEnum> for LogPolynomialEnum {
     fn sub_assign(&mut self, rhs: &Self) {
-        if self.matches(&rhs) {
+        if self.matches(rhs) {
             match (self, rhs) {
                 (LogPolynomialEnum::Approx(lp), LogPolynomialEnum::Approx(f)) => lp.sub_assign(f),
                 (LogPolynomialEnum::Exact(lp), LogPolynomialEnum::Exact(f)) => lp.sub_assign(f),
@@ -191,7 +191,7 @@ impl SubAssign<FractionEnum> for LogPolynomialEnum {
 
 impl SubAssign<&FractionEnum> for LogPolynomialEnum {
     fn sub_assign(&mut self, rhs: &FractionEnum) {
-        if self.matches_fraction(&rhs) {
+        if self.matches_fraction(rhs) {
             match (self, rhs) {
                 (LogPolynomialEnum::Approx(lp), FractionEnum::Approx(f)) => lp.sub_assign(f),
                 (LogPolynomialEnum::Exact(lp), FractionEnum::Exact(f)) => lp.sub_assign(f),
@@ -242,7 +242,7 @@ subassign_primitive!(i8);
 
 #[cfg(test)]
 pub mod tests {
-    use crate::{One, Zero, log_polynomial::log_polynomial::LogPolynomial};
+    use crate::{One, Zero, log_polynomial::log_polynomial_struct::LogPolynomial};
 
     #[test]
     fn sub() {

@@ -1,4 +1,4 @@
-use crate::log_polynomial::log_polynomial::LogPolynomial;
+use crate::log_polynomial::log_polynomial_struct::LogPolynomial;
 use anyhow::Result;
 
 pub trait Log {

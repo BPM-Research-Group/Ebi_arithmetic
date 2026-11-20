@@ -49,11 +49,7 @@ macro_rules! pop_front_columns {
 mod tests {
 
     use crate::{
-        Inversion,
-        Zero,
-        ebi_matrix::EbiMatrix,
-        f, f0,
-        fraction::fraction::Fraction,
+        Inversion, Zero, ebi_matrix::EbiMatrix, f, f0, fraction::fraction_struct::Fraction,
         matrix::fraction_matrix::FractionMatrix,
     };
 

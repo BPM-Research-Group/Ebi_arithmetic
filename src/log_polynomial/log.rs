@@ -42,7 +42,7 @@ impl LogOf<u128> for LogPolynomialExact {
             return Err(anyhow!("Can only take a logarithm of a positive number."));
         }
 
-        let coefficient: Rational = argument.clone().into();
+        let coefficient: Rational = argument.into();
 
         let mut result = LogPolynomialExact::zero();
 
@@ -351,7 +351,9 @@ mod tests {
         Fraction, Log,
         fraction::approximate::Approximate,
         log::LogOf,
-        log_polynomial::{log_polynomial::LogPolynomial, log_polynomial_exact::LogPolynomialExact},
+        log_polynomial::{
+            log_polynomial_exact::LogPolynomialExact, log_polynomial_struct::LogPolynomial,
+        },
     };
     use malachite::Natural;
 

@@ -22,10 +22,10 @@ impl One for LogPolynomialExact {
     }
 
     fn is_one(&self) -> bool {
-        if self.argument2coefficient.len() == 1 {
-            if let Some((argument, coefficient)) = self.argument2coefficient.iter().next() {
-                return coefficient.is_one() && argument == &Natural::TWO;
-            }
+        if self.argument2coefficient.len() == 1
+            && let Some((argument, coefficient)) = self.argument2coefficient.iter().next()
+        {
+            return coefficient.is_one() && argument == &Natural::TWO;
         }
         false
     }
@@ -61,7 +61,7 @@ impl One for LogPolynomialEnum {
 
 #[cfg(test)]
 pub mod tests {
-    use crate::{One, Zero, log_polynomial::log_polynomial::LogPolynomial};
+    use crate::{One, Zero, log_polynomial::log_polynomial_struct::LogPolynomial};
 
     #[test]
     fn one() {

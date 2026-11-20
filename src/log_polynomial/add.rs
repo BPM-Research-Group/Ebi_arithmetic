@@ -171,7 +171,7 @@ impl AddAssign for LogPolynomialEnum {
 
 impl AddAssign<&LogPolynomialEnum> for LogPolynomialEnum {
     fn add_assign(&mut self, rhs: &Self) {
-        if self.matches(&rhs) {
+        if self.matches(rhs) {
             match (self, rhs) {
                 (LogPolynomialEnum::Approx(lp), LogPolynomialEnum::Approx(f)) => lp.add_assign(f),
                 (LogPolynomialEnum::Exact(lp), LogPolynomialEnum::Exact(f)) => lp.add_assign(f),
@@ -199,7 +199,7 @@ impl AddAssign<FractionEnum> for LogPolynomialEnum {
 
 impl AddAssign<&FractionEnum> for LogPolynomialEnum {
     fn add_assign(&mut self, rhs: &FractionEnum) {
-        if self.matches_fraction(&rhs) {
+        if self.matches_fraction(rhs) {
             match (self, rhs) {
                 (LogPolynomialEnum::Approx(lp), FractionEnum::Approx(f)) => lp.add_assign(f),
                 (LogPolynomialEnum::Exact(lp), FractionEnum::Exact(f)) => lp.add_assign(f),
@@ -250,7 +250,7 @@ addassign_primitive!(i8);
 
 #[cfg(test)]
 mod tests {
-    use crate::{One, Zero, log_polynomial::log_polynomial::LogPolynomial};
+    use crate::{One, Zero, log_polynomial::log_polynomial_struct::LogPolynomial};
 
     #[test]
     fn add() {

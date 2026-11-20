@@ -11,7 +11,6 @@ use malachite::{
         basic::traits::OneHalf,
     },
 };
-use std::usize;
 
 impl ToNative for Rational {
     fn to_usize(&self) -> usize {

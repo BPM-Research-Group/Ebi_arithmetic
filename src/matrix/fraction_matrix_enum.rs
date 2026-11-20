@@ -82,11 +82,11 @@ impl EbiMatrix<FractionEnum> for FractionMatrixEnum {
                 m.set(row, column, FractionF64(f));
                 return;
             }
-        } else if let FractionMatrixEnum::Exact(m) = self {
-            if let FractionEnum::Exact(f) = value {
-                m.set(row, column, FractionExact(f));
-                return;
-            }
+        } else if let FractionMatrixEnum::Exact(m) = self
+            && let FractionEnum::Exact(f) = value
+        {
+            m.set(row, column, FractionExact(f));
+            return;
         }
         *self = FractionMatrixEnum::CannotCombineExactAndApprox;
     }

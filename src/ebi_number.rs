@@ -5,7 +5,7 @@ use anyhow::Result;
 use malachite::base::random::Seed;
 use rand::RngCore;
 
-pub trait EbiNumber: Zero + One + Round + Clone + ToNative {}
+pub trait EbiNumber: Zero + One + Round + Clone + ToNative + Default {}
 
 impl EbiNumber for FractionEnum {}
 impl EbiNumber for FractionF64 {}

@@ -4,8 +4,8 @@ use crate::{
     ebi_number::{Signed, Zero},
     exact::is_exact_globally,
     fraction::{
-        fraction::EPSILON, fraction_enum::FractionEnum, fraction_exact::FractionExact,
-        fraction_f64::FractionF64,
+        fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
+        fraction_struct::EPSILON,
     },
 };
 

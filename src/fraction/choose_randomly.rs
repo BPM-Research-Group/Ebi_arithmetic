@@ -44,7 +44,7 @@ impl ChooseRandomly for FractionEnum {
         }
 
         //normalise the inputs such that they sum to one.
-        let mut probabilities: Vec<FractionEnum> = fractions.iter().cloned().collect();
+        let mut probabilities = fractions.to_vec();
         let sum = probabilities
             .iter()
             .fold(FractionEnum::zero(), |x, y| &x + y);
@@ -115,7 +115,7 @@ impl ChooseRandomly for FractionEnum {
                 ];
                 let mut highest_denom = first.exact_ref()?.to_denominator();
 
-                while let Some(fraction) = fractions.next() {
+                for fraction in fractions {
                     highest_denom = highest_denom.max(fraction.exact_ref()?.to_denominator());
 
                     let mut x = fraction
@@ -143,7 +143,7 @@ impl ChooseRandomly for FractionEnum {
                         .with_context(|| "cannot combine exact and approximate arithmetic")?,
                 ];
 
-                while let Some(fraction) = fractions.next() {
+                for fraction in fractions {
                     cumulative_probabilities.push(
                         fraction
                             .approx_ref()
@@ -215,7 +215,7 @@ impl ChooseRandomly for FractionExact {
         }
 
         //normalise the inputs such that they sum to one.
-        let mut probabilities: Vec<FractionExact> = fractions.iter().cloned().collect();
+        let mut probabilities = fractions.to_vec();
         let sum = probabilities
             .iter()
             .fold(FractionExact::zero(), |x, y| &x + y);
@@ -270,7 +270,7 @@ impl ChooseRandomly for FractionExact {
             let mut cumulative_probabilities = vec![first.clone()];
             let mut highest_denom = first.0.to_denominator();
 
-            while let Some(fraction) = fractions.next() {
+            for fraction in fractions {
                 highest_denom = highest_denom.max(fraction.0.to_denominator());
 
                 cumulative_probabilities.push(fraction + cumulative_probabilities.last().unwrap());
@@ -327,7 +327,7 @@ impl ChooseRandomly for FractionF64 {
         }
 
         //normalise the probabilities
-        let mut probabilities: Vec<FractionF64> = fractions.iter().cloned().collect();
+        let mut probabilities: Vec<FractionF64> = fractions.to_vec();
         let sum = probabilities
             .iter()
             .fold(FractionF64::zero(), |x, y| &x + y);
@@ -360,7 +360,7 @@ impl ChooseRandomly for FractionF64 {
         if let Some(first) = fractions.next() {
             let mut cumulative_probabilities = vec![first.clone()];
 
-            while let Some(fraction) = fractions.next() {
+            for fraction in fractions {
                 cumulative_probabilities.push(fraction + cumulative_probabilities.last().unwrap());
             }
 
