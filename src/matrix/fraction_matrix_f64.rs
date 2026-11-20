@@ -90,7 +90,7 @@ impl EbiMatrix<FractionF64> for FractionMatrixF64 {
         if self.number_of_columns > 0 {
             self.values
                 .chunks(self.number_of_columns)
-                .map(|x| x.into_iter().map(|f| FractionF64(*f)).collect())
+                .map(|x| x.iter().map(|f| FractionF64(*f)).collect())
                 .collect()
         } else {
             vec![vec![]; self.number_of_rows]
@@ -173,7 +173,7 @@ impl TryFrom<(usize, Vec<FractionF64>)> for FractionMatrixF64 {
 impl TryFrom<Vec<Vec<FractionF64>>> for FractionMatrixF64 {
     type Error = Error;
     fn try_from(values: Vec<Vec<FractionF64>>) -> Result<Self> {
-        let number_of_columns = if let Some(x) = values.iter().next() {
+        let number_of_columns = if let Some(x) = values.first() {
             x.len()
         } else {
             0
@@ -205,7 +205,7 @@ impl std::fmt::Display for FractionMatrixF64 {
         if self.number_of_columns > 0 {
             for (i, row) in self.values.chunks(self.number_of_columns).enumerate() {
                 for (j, fraction) in row.iter().enumerate() {
-                    write!(f, "{}", fraction.to_string())?;
+                    write!(f, "{}", fraction)?;
                     if j < row.len() - 1 {
                         write!(f, ", ")?;
                     }

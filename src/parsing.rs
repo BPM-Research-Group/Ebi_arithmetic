@@ -36,6 +36,6 @@ impl TryFrom<&FractionNotParsedYet> for FractionF64 {
     type Error = Error;
 
     fn try_from(value: &FractionNotParsedYet) -> std::result::Result<Self, Self::Error> {
-        Ok(Self::from_str(&value.s)?)
+        Self::from_str(&value.s)
     }
 }

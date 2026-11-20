@@ -1,3 +1,10 @@
+#![allow(
+    clippy::doc_overindented_list_items,
+    clippy::needless_range_loop,
+    warnings
+)]
+#![deny(clippy::collapsible_if, clippy::needless_borrow)]
+
 pub mod fraction {
     pub mod approximate;
     pub mod choose_randomly;

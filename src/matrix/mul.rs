@@ -156,14 +156,11 @@ impl Mul<&Vec<FractionEnum>> for &FractionMatrixEnum {
                 let mut result = vec![f64::zero(); self.number_of_rows()];
                 for row in 0..m.number_of_rows() {
                     for column in 0..m.number_of_columns() {
-                        result[row] += &m.values[row * m.number_of_columns() + column]
+                        result[row] += m.values[row * m.number_of_columns() + column]
                             * rhs[column].approx_ref()?;
                     }
                 }
-                Ok(result
-                    .into_iter()
-                    .map(|f| FractionEnum::Approx(f))
-                    .collect())
+                Ok(result.into_iter().map(FractionEnum::Approx).collect())
             }
             FractionMatrixEnum::Exact(m) => {
                 let mut result = vec![Rational::zero(); self.number_of_rows()];
@@ -173,7 +170,7 @@ impl Mul<&Vec<FractionEnum>> for &FractionMatrixEnum {
                             * rhs[column].exact_ref()?;
                     }
                 }
-                Ok(result.into_iter().map(|f| FractionEnum::Exact(f)).collect())
+                Ok(result.into_iter().map(FractionEnum::Exact).collect())
             }
             FractionMatrixEnum::CannotCombineExactAndApprox => {
                 Err(anyhow!("cannot combine exact and approximate arithmetic"))
@@ -200,14 +197,11 @@ impl Mul<&FractionMatrixEnum> for &Vec<FractionEnum> {
                 let mut result = vec![f64::zero(); m.number_of_columns()];
                 for row in 0..m.number_of_rows() {
                     for column in 0..m.number_of_columns() {
-                        result[column] += &m.values[row * m.number_of_columns() + column]
+                        result[column] += m.values[row * m.number_of_columns() + column]
                             * self[row].approx_ref()?;
                     }
                 }
-                Ok(result
-                    .into_iter()
-                    .map(|f| FractionEnum::Approx(f))
-                    .collect())
+                Ok(result.into_iter().map(FractionEnum::Approx).collect())
             }
             FractionMatrixEnum::Exact(m) => {
                 let mut result = vec![Rational::zero(); m.number_of_columns()];
@@ -217,7 +211,7 @@ impl Mul<&FractionMatrixEnum> for &Vec<FractionEnum> {
                             * self[row].exact_ref()?;
                     }
                 }
-                Ok(result.into_iter().map(|f| FractionEnum::Exact(f)).collect())
+                Ok(result.into_iter().map(FractionEnum::Exact).collect())
             }
             FractionMatrixEnum::CannotCombineExactAndApprox => {
                 Err(anyhow!("cannot combine approximate and exact arithmetic"))

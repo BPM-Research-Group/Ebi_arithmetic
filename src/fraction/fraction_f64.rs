@@ -22,7 +22,7 @@ use malachite::{
 
 use crate::{ebi_number::Zero, fraction::fraction::EPSILON};
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 pub struct FractionF64(pub(crate) f64);
 
 impl FractionF64 {

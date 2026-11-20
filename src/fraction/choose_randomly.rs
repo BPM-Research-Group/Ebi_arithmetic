@@ -38,7 +38,7 @@ pub enum FractionRandomCacheEnum {
 impl ChooseRandomly for FractionEnum {
     type Cache = FractionRandomCacheEnum;
 
-    fn choose_randomly(fractions: &Vec<FractionEnum>) -> Result<usize> {
+    fn choose_randomly(fractions: &[FractionEnum]) -> Result<usize> {
         if fractions.is_empty() {
             return Err(anyhow!("cannot take an element of an empty list"));
         }
@@ -209,7 +209,7 @@ pub struct FractionRandomCacheExact {
 impl ChooseRandomly for FractionExact {
     type Cache = FractionRandomCacheExact;
 
-    fn choose_randomly(fractions: &Vec<FractionExact>) -> Result<usize> {
+    fn choose_randomly(fractions: &[FractionExact]) -> Result<usize> {
         if fractions.is_empty() {
             return Err(anyhow!("cannot take an element of an empty list"));
         }
@@ -321,7 +321,7 @@ pub struct FractionRandomCacheF64 {
 impl ChooseRandomly for FractionF64 {
     type Cache = FractionRandomCacheF64;
 
-    fn choose_randomly(fractions: &Vec<FractionF64>) -> Result<usize> {
+    fn choose_randomly(fractions: &[FractionF64]) -> Result<usize> {
         if fractions.is_empty() {
             return Err(anyhow!("cannot take an element of an empty list"));
         }
@@ -358,7 +358,7 @@ impl ChooseRandomly for FractionF64 {
         Self: 'a,
     {
         if let Some(first) = fractions.next() {
-            let mut cumulative_probabilities = vec![*first];
+            let mut cumulative_probabilities = vec![first.clone()];
 
             while let Some(fraction) = fractions.next() {
                 cumulative_probabilities.push(fraction + cumulative_probabilities.last().unwrap());

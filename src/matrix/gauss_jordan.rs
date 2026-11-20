@@ -3,12 +3,13 @@ use malachite::rational::Rational;
 use std::sync::atomic::AtomicBool;
 
 use crate::{
+    GaussJordan,
     ebi_matrix::EbiMatrix,
     ebi_number::{One, Zero},
     matrix::{
         fraction_matrix_enum::FractionMatrixEnum, fraction_matrix_exact::FractionMatrixExact,
         fraction_matrix_f64::FractionMatrixF64,
-    }, GaussJordan,
+    },
 };
 
 macro_rules! gauss_jordan {
@@ -152,7 +153,7 @@ impl GaussJordan for FractionMatrixEnum {
                 Ok(FractionMatrixEnum::Exact(m.gauss_jordan_reduced()?))
             }
             FractionMatrixEnum::CannotCombineExactAndApprox => {
-                return Err(anyhow!("cannot combine exact and approximate arithmetic"));
+                Err(anyhow!("cannot combine exact and approximate arithmetic"))
             }
         }
     }

@@ -1,10 +1,3 @@
-use std::{
-    fmt::{Debug, Display},
-    mem,
-};
-
-use anyhow::{Error, Result, anyhow};
-
 use crate::{
     ebi_matrix::EbiMatrix,
     exact::MaybeExact,
@@ -14,6 +7,8 @@ use crate::{
     },
     matrix::{fraction_matrix_exact::FractionMatrixExact, fraction_matrix_f64::FractionMatrixF64},
 };
+use anyhow::{Error, Result, anyhow};
+use std::fmt::{Debug, Display};
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum FractionMatrixEnum {
@@ -93,7 +88,7 @@ impl EbiMatrix<FractionEnum> for FractionMatrixEnum {
                 return;
             }
         }
-        mem::swap(self, &mut FractionMatrixEnum::CannotCombineExactAndApprox);
+        *self = FractionMatrixEnum::CannotCombineExactAndApprox;
     }
 
     fn set_zero(&mut self, row: usize, column: usize) {
@@ -205,7 +200,7 @@ impl TryFrom<Vec<Vec<FractionEnum>>> for FractionMatrixEnum {
     type Error = Error;
 
     fn try_from(value: Vec<Vec<FractionEnum>>) -> Result<Self> {
-        if let Some(x) = value.iter().next() {
+        if let Some(x) = value.first() {
             if let Some(y) = x.iter().next() {
                 let number_of_columns = x.len();
                 //proper matrix

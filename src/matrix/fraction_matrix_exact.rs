@@ -96,7 +96,7 @@ impl EbiMatrix<FractionExact> for FractionMatrixExact {
                 .into_iter()
                 .chunks(self.number_of_columns)
                 .into_iter()
-                .map(|x| x.into_iter().map(|f| FractionExact(f)).collect())
+                .map(|x| x.into_iter().map(FractionExact).collect())
                 .collect()
         } else {
             vec![vec![]; self.number_of_rows]
@@ -131,7 +131,7 @@ impl TryFrom<Vec<Vec<FractionExact>>> for FractionMatrixExact {
 
     fn try_from(value: Vec<Vec<FractionExact>>) -> Result<Self> {
         let number_of_rows = value.len();
-        if let Some(x) = value.iter().next() {
+        if let Some(x) = value.first() {
             let number_of_columns = x.len();
             //has rows
 
@@ -166,7 +166,7 @@ impl std::fmt::Display for FractionMatrixExact {
         if self.number_of_columns > 0 {
             for (i, row) in self.values.chunks(self.number_of_columns).enumerate() {
                 for (j, fraction) in row.iter().enumerate() {
-                    write!(f, "{}", fraction.to_string())?;
+                    write!(f, "{}", fraction)?;
                     if j < row.len() - 1 {
                         write!(f, ", ")?;
                     }

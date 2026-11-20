@@ -108,7 +108,7 @@ pub trait ChooseRandomly {
     /// The fractions do not need to sum to 1, and do not need to be sorted, but need to be positive.
     ///
     /// If more than a couple of draws are made, consider creating a cache and drawing from it.
-    fn choose_randomly(fractions: &Vec<Self>) -> Result<usize>
+    fn choose_randomly(fractions: &[Self]) -> Result<usize>
     where
         Self: Sized;
 

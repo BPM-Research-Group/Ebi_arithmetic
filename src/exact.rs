@@ -23,10 +23,8 @@ pub fn is_exact_globally() -> bool {
         )
     )) {
         EXACT.load(std::sync::atomic::Ordering::Relaxed)
-    } else if cfg!(feature = "exactarithmetic") {
-        true
     } else {
-        false
+        cfg!(feature = "exactarithmetic")
     }
 }
 
@@ -57,8 +55,12 @@ pub trait MaybeExact {
     fn exact(self) -> Result<Self::Exact>;
 
     /// Attempts to create an object, but will fail if the mode is approximate.
-    fn try_to_exact(exact: Self::Exact) -> Result<Self> where Self: Sized;
+    fn try_to_exact(exact: Self::Exact) -> Result<Self>
+    where
+        Self: Sized;
 
     /// Attempts to create an object, but will fail if the mode is exact.
-    fn try_to_approx(approx: Self::Approximate) -> Result<Self> where Self: Sized;
+    fn try_to_approx(approx: Self::Approximate) -> Result<Self>
+    where
+        Self: Sized;
 }
