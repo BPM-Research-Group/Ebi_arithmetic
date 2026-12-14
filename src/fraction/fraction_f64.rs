@@ -1,4 +1,3 @@
-use core::f64;
 use std::{
     borrow::Borrow,
     cmp::Ordering,
@@ -61,13 +60,13 @@ impl From<&FractionF64> for FractionF64 {
 
 impl From<Arc<FractionF64>> for FractionF64 {
     fn from(value: Arc<FractionF64>) -> Self {
-        value.as_ref().clone()
+        *value.as_ref()
     }
 }
 
 impl From<&Arc<FractionF64>> for FractionF64 {
     fn from(value: &Arc<FractionF64>) -> Self {
-        value.as_ref().clone()
+        *value.as_ref()
     }
 }
 
@@ -166,7 +165,7 @@ impl Ord for FractionF64 {
 
 impl Sum for FractionF64 {
     fn sum<I: Iterator<Item = Self>>(iter: I) -> Self {
-        iter.fold(Self::zero(), |sum, f| &sum + &f)
+        iter.fold(Self::zero(), |sum, f| sum + f)
     }
 }
 

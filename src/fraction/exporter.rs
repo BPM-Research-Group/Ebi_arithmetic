@@ -1,0 +1,40 @@
+use crate::{
+    Approximate, Exporter,
+    fraction::{
+        fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
+    },
+};
+use anyhow::Result;
+use malachite::Rational;
+
+impl Exporter for FractionExact {
+    fn export(&self, f: &mut dyn std::io::Write) -> Result<()> {
+        self.0.export(f)
+    }
+}
+
+impl Exporter for FractionF64 {
+    fn export(&self, f: &mut dyn std::io::Write) -> Result<()> {
+        self.0.export(f)
+    }
+}
+
+impl Exporter for FractionEnum {
+    fn export(&self, f: &mut dyn std::io::Write) -> Result<()> {
+        match self {
+            FractionEnum::Exact(r) => r.export(f),
+            FractionEnum::Approx(r) => r.export(f),
+            FractionEnum::CannotCombineExactAndApprox => Ok(write!(
+                f,
+                "cannot combine exact and approximate arithmetic"
+            )?),
+        }
+    }
+}
+
+impl Exporter for Rational {
+    fn export(&self, f: &mut dyn std::io::Write) -> Result<()> {
+        writeln!(f, "Approximately {}", self.clone().approximate()?)?;
+        Ok(writeln!(f, "{}", self)?)
+    }
+}

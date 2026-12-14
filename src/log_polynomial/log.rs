@@ -348,8 +348,7 @@ log_primitive!(i8);
 #[cfg(test)]
 mod tests {
     use crate::{
-        Fraction, Log,
-        fraction::approximate::Approximate,
+        Approximate, Fraction, Log,
         log::LogOf,
         log_polynomial::{
             log_polynomial_exact::LogPolynomialExact, log_polynomial_struct::LogPolynomial,
@@ -389,6 +388,9 @@ mod tests {
 
     #[test]
     fn log_usize() {
-        assert_eq!(4usize.log().unwrap(), LogPolynomial::from(2))
+        assert_eq!(
+            Log::<LogPolynomial>::log(&4usize).unwrap(),
+            LogPolynomial::from(2)
+        )
     }
 }

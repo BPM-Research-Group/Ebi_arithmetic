@@ -1,5 +1,5 @@
 use crate::{
-    One, Recip, Signed, Sqrt, Zero,
+    One, Recip, Signed, SqrtApproximate, Zero,
     fraction::{
         fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
     },
@@ -15,7 +15,7 @@ use malachite::{
     rational::Rational,
 };
 
-impl Sqrt for FractionF64 {
+impl SqrtApproximate for FractionF64 {
     fn approx_sqrt(&self, precision_decimals: u32) -> Result<Self>
     where
         Self: Sized,
@@ -24,13 +24,13 @@ impl Sqrt for FractionF64 {
     }
 }
 
-impl Sqrt for FractionExact {
+impl SqrtApproximate for FractionExact {
     fn approx_sqrt(&self, precision_decimals: u32) -> Result<Self> {
         Ok(Self(self.0.approx_sqrt(precision_decimals)?))
     }
 }
 
-impl Sqrt for FractionEnum {
+impl SqrtApproximate for FractionEnum {
     fn approx_sqrt(&self, precision_decimals: u32) -> Result<Self>
     where
         Self: Sized,
@@ -45,7 +45,7 @@ impl Sqrt for FractionEnum {
     }
 }
 
-impl Sqrt for f64 {
+impl SqrtApproximate for f64 {
     fn approx_sqrt(&self, _precision_decimals: u32) -> Result<Self>
     where
         Self: Sized,
@@ -60,7 +60,7 @@ impl Sqrt for f64 {
     }
 }
 
-impl Sqrt for Rational {
+impl SqrtApproximate for Rational {
     /// With credits to Cem Karan, https://github.com/rust-num/num-rational/issues/35
     fn approx_sqrt(&self, precision_decimals: u32) -> Result<Self>
     where
@@ -172,7 +172,7 @@ fn sqrt_search(low: &Natural, high: &Natural, n: &Natural) -> Natural {
 mod test {
     use malachite::rational::Rational;
 
-    use crate::{One, Sqrt, Zero};
+    use crate::{One, SqrtApproximate, Zero};
 
     #[test]
     fn sqrt_exact() {

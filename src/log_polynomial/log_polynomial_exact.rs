@@ -1,4 +1,4 @@
-use crate::{Signed, fraction::approximate::Approximate};
+use crate::{Approximate, Signed};
 use anyhow::Result;
 use fnv::FnvBuildHasher;
 use malachite::{

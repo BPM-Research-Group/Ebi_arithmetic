@@ -1,8 +1,7 @@
 use crate::{
-    MaybeExact, One, Zero,
+    Approximate, MaybeExact, One, Zero,
     fraction::{
-        approximate::Approximate, fraction_enum::FractionEnum, fraction_exact::FractionExact,
-        fraction_f64::FractionF64,
+        fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
     },
     log::LogOf,
     log_polynomial::{

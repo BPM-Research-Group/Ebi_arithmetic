@@ -17,7 +17,6 @@ use malachite::{
 use std::{
     borrow::Borrow,
     cmp::Ordering,
-    f64,
     hash::Hash,
     iter::Sum,
     ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign},

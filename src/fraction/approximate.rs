@@ -1,17 +1,14 @@
-use crate::fraction::{
-    fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
+use crate::{
+    Approximate,
+    fraction::{
+        fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
+    },
 };
 use anyhow::{Result, anyhow};
 use malachite::{
     Rational,
     base::{num::conversion::traits::RoundingFrom, rounding_modes::RoundingMode},
 };
-
-pub trait Approximate {
-    /// Returns the f64 that is closest to the given number.
-    /// Warning: do not convert an object to an f64 and then back to that object. Obviously, exactness is then lost.
-    fn approximate(self) -> Result<f64>;
-}
 
 impl Approximate for FractionF64 {
     fn approximate(self) -> Result<f64> {

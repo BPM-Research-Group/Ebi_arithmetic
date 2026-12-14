@@ -1,49 +1,48 @@
-use crate::log_polynomial::log_polynomial_struct::LogPolynomial;
 use anyhow::Result;
 
-pub trait Log {
-    /// Returns the 2-logarithm of the given argument: log_2(argument).
+pub trait Log<R> {
+    /// Returns the 2-logarithm of the given argument: `log_2(argument)`.
     /// Returns an error if the argument is not positive.
     ///
     /// This is a potentially expensive operation, as the prime factors of the argument may be computed.
     /// May return an error if the argument is too large, that is, for now, cannot be represented by an u128.
     ///
-    /// If a multiplication with argument is foreseen, then the n_log_n function is more efficient.
-    fn log(&self) -> Result<LogPolynomial>
+    /// If a multiplication with argument is foreseen, then the n_log_n function may be more efficient.
+    fn log(self) -> Result<R>
     where
         Self: Sized;
 
-    /// Returns the value argument * log_2(argument).
+    /// Returns the value `argument * log_2(argument)`.
     /// Returns an error if the argument is not positive.
     ///
     /// This is a potentially expensive operation, as the prime factors of the argument may be computed.
     /// May return an error if the argument is too large, that is, for now, cannot be represented by an u128.
-    fn n_log_n(&self) -> Result<LogPolynomial>
+    fn n_log_n(self) -> Result<R>
     where
         Self: Sized;
 }
 
-impl<T> Log for T
+impl<T, R> Log<R> for T
 where
-    LogPolynomial: for<'a> LogOf<&'a T>,
+    R: LogOf<T>,
 {
-    fn log(&self) -> Result<LogPolynomial>
+    fn log(self) -> Result<R>
     where
         Self: Sized,
     {
-        LogPolynomial::log_of(self)
+        R::log_of(self)
     }
 
-    fn n_log_n(&self) -> Result<LogPolynomial>
+    fn n_log_n(self) -> Result<R>
     where
         Self: Sized,
     {
-        LogPolynomial::n_log_n_of(self)
+        R::n_log_n_of(self)
     }
 }
 
 pub trait LogOf<T> {
-    /// Returns the 2-logarithm of the given argument: log_2(argument).
+    /// Returns the 2-logarithm of the given argument: `log_2(argument)`.
     /// Returns an error if the argument is not positive.
     ///
     /// This is a potentially expensive operation, as the prime factors of the argument may be computed.
@@ -54,7 +53,7 @@ pub trait LogOf<T> {
     where
         Self: Sized;
 
-    /// Returns the value argument * log_2(argument).
+    /// Returns the value `argument * log_2(argument)`.
     /// Returns an error if the argument is not positive.
     ///
     /// This is a potentially expensive operation, as the prime factors of the argument may be computed.

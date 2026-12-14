@@ -358,7 +358,7 @@ impl ChooseRandomly for FractionF64 {
         Self: 'a,
     {
         if let Some(first) = fractions.next() {
-            let mut cumulative_probabilities = vec![first.clone()];
+            let mut cumulative_probabilities = vec![*first];
 
             for fraction in fractions {
                 cumulative_probabilities.push(fraction + cumulative_probabilities.last().unwrap());

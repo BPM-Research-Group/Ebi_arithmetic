@@ -124,7 +124,7 @@ pub trait ChooseRandomly {
         Self: Sized;
 }
 
-pub trait Sqrt {
+pub trait SqrtApproximate {
     /// # Calculates the approximate square root of the value
     ///
     /// Calculates the approximate square root of `value`.  If the returned value is

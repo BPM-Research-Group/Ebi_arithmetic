@@ -1,3 +1,4 @@
+use crate::ebi_number::Zero;
 use anyhow::{Error, anyhow};
 use malachite::{
     Integer, Natural, base::num::arithmetic::traits::BinomialCoefficient, rational::Rational,
@@ -11,8 +12,6 @@ use std::{
     str::FromStr,
     sync::Arc,
 };
-
-use crate::ebi_number::Zero;
 
 #[derive(Clone)]
 pub struct FractionExact(pub(crate) Rational);
