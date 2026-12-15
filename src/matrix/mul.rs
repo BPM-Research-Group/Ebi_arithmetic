@@ -5,9 +5,7 @@ use std::ops::Mul;
 
 use crate::{
     EbiMatrix, MaybeExact, Zero,
-    fraction::{
-        fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
-    },
+    fraction::{FractionEnum, FractionExact, FractionF64},
     matrix::{
         fraction_matrix_enum::FractionMatrixEnum, fraction_matrix_exact::FractionMatrixExact,
         fraction_matrix_f64::FractionMatrixF64,
@@ -226,10 +224,10 @@ mod tests {
     use crate::{EbiMatrix, MaybeExact, fraction::fraction_struct::Fraction};
     use crate::{
         f,
-        fraction::{fraction_exact::FractionExact, fraction_f64::FractionF64},
+        fraction::{FractionExact, FractionF64},
         matrix::{
-            fraction_matrix::FractionMatrix, fraction_matrix_exact::FractionMatrixExact,
-            fraction_matrix_f64::FractionMatrixF64,
+            fraction_matrix_exact::FractionMatrixExact, fraction_matrix_f64::FractionMatrixF64,
+            fraction_matrix_struct::FractionMatrix,
         },
     };
     use anyhow::Result;

@@ -1,10 +1,9 @@
+use crate::{FractionToReal, fraction::FractionF64};
 use anyhow::{Context, Error, anyhow};
 use hyperreal::Real;
 use std::str::FromStr;
 
-use crate::{ebi_real::FractionToReal, fraction::fraction_f64::FractionF64};
-
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Copy)]
 /// An apprixmate real number.
 pub struct RealF64(pub(crate) f64);
 

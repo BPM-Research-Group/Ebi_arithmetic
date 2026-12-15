@@ -1,8 +1,5 @@
 //======================== set type alias based on compile flags ========================//
-/// The fraction matrix is a matrix of fractions.
-/// It applies two strategies to potentially save time for exact arithmetic matrices:
-/// - it postpones reduction of fractions to the moment of export, or a user-chosen moment.
-/// - it attempts to store values in primitives rather than BigUints at each reduction.
+/// A logarithm, which can be compiled to exact, approximate or (by default) user-settable mixed arithmetic.
 #[cfg(any(
     all(
         not(feature = "exactarithmetic"),

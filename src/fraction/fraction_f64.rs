@@ -1,3 +1,13 @@
+use crate::{Zero, fraction::fraction_struct::EPSILON};
+use anyhow::{Error, anyhow};
+use malachite::{
+    Natural,
+    base::{
+        num::{arithmetic::traits::BinomialCoefficient, conversion::traits::RoundingFrom},
+        rounding_modes::RoundingMode::{self, Nearest},
+    },
+    rational::Rational,
+};
 use std::{
     borrow::Borrow,
     cmp::Ordering,
@@ -8,18 +18,6 @@ use std::{
     str::FromStr,
     sync::Arc,
 };
-
-use anyhow::{Error, anyhow};
-use malachite::{
-    Natural,
-    base::{
-        num::{arithmetic::traits::BinomialCoefficient, conversion::traits::RoundingFrom},
-        rounding_modes::RoundingMode::{self, Nearest},
-    },
-    rational::Rational,
-};
-
-use crate::{ebi_number::Zero, fraction::fraction_struct::EPSILON};
 
 #[derive(Debug, Clone, Copy, Default)]
 pub struct FractionF64(pub(crate) f64);
@@ -54,7 +52,7 @@ impl From<f64> for FractionF64 {
 
 impl From<&FractionF64> for FractionF64 {
     fn from(value: &FractionF64) -> Self {
-        value.clone()
+        *value
     }
 }
 
@@ -85,7 +83,7 @@ impl FromStr for FractionF64 {
 }
 
 #[macro_export]
-/// Convenience short-hand macro to create fractions.
+/// Convenience short-hand macro to create an approximate [FractionF64](crate::fraction::fraction_f64::FractionF64).
 macro_rules! f_a {
     ($e: expr) => {
         FractionF64::from($e)
@@ -95,25 +93,22 @@ macro_rules! f_a {
         FractionF64::from(($e, $f))
     };
 }
-pub use f_a;
 
 #[macro_export]
-/// Convenience short-hand macro to create a fraction representing zero.
+/// Convenience short-hand macro to create an approximate zero [FractionF64](crate::fraction::fraction_f64::FractionF64).
 macro_rules! f0_a {
     () => {
         FractionF64::zero()
     };
 }
-pub use f0_a;
 
 #[macro_export]
-/// Convenience short-hand macro to create a fraction representing one.
+/// Convenience short-hand macro to create an approximate one [FractionF64](crate::fraction::fraction_f64::FractionF64).
 macro_rules! f1_a {
     () => {
         FractionF64::one()
     };
 }
-pub use f1_a;
 
 impl Eq for FractionF64 {}
 
@@ -560,12 +555,8 @@ ttype_signed!(i8);
 
 #[cfg(test)]
 mod tests {
+    use crate::{One, Signed, fraction::fraction_f64::FractionF64};
     use std::ops::Neg;
-
-    use crate::{
-        ebi_number::{One, Signed},
-        fraction::fraction_f64::FractionF64,
-    };
 
     #[test]
     fn fraction_neg() {

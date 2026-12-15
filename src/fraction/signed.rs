@@ -1,7 +1,5 @@
-use std::cmp::Ordering;
-
 use crate::{
-    ebi_number::{Signed, Zero},
+    Signed, Zero,
     fraction::{
         fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
         fraction_struct::EPSILON,
@@ -9,10 +7,7 @@ use crate::{
 };
 use malachite::{
     Integer, Natural,
-    base::num::{
-        arithmetic::traits::{Abs, Sign},
-        basic::traits::Zero as MZero,
-    },
+    base::num::{arithmetic::traits::Abs, basic::traits::Zero as MZero},
     rational::Rational,
 };
 
@@ -220,17 +215,3 @@ ttype_signed!(i64);
 ttype_signed!(i32);
 ttype_signed!(i16);
 ttype_signed!(i8);
-
-pub trait Numerator {
-    fn signed_numerator(&self) -> Integer;
-}
-
-impl Numerator for Rational {
-    fn signed_numerator(&self) -> Integer {
-        if self.sign() == Ordering::Less {
-            -self.numerator_ref()
-        } else {
-            self.to_numerator().into()
-        }
-    }
-}

@@ -1,13 +1,13 @@
+use crate::{
+    EbiMatrix, One, Signed, Zero,
+    fraction::FractionExact,
+    matrix::fraction_matrix_struct::{pop_front_columns, push_columns},
+};
 use anyhow::{Error, Result, anyhow};
 use itertools::Itertools;
 use malachite::{
     base::num::basic::traits::{One as MOne, Zero as MZero},
     rational::Rational,
-};
-
-use crate::{
-    One, Signed, Zero, ebi_matrix::EbiMatrix, fraction::fraction_exact::FractionExact,
-    pop_front_columns, push_columns,
 };
 
 #[derive(Clone, Debug, Eq, PartialEq)]

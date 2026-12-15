@@ -1,4 +1,4 @@
-use crate::ebi_number::Zero;
+use crate::Zero;
 use anyhow::{Error, anyhow};
 use malachite::{
     Integer, Natural, base::num::arithmetic::traits::BinomialCoefficient, rational::Rational,
@@ -152,7 +152,7 @@ from_primitive!(i128);
 //======================== shorthand macros ========================//
 
 #[macro_export]
-/// Convenience short-hand macro to create fractions.
+/// Convenience short-hand macro to create [FractionExact](crate::fraction::fraction_exact::FractionExact).
 macro_rules! f_e {
     ($e: expr) => {
         FractionExact::from($e)
@@ -162,25 +162,22 @@ macro_rules! f_e {
         FractionExact::from(($e, $f))
     };
 }
-pub use f_e;
 
 #[macro_export]
-/// Convenience short-hand macro to create a fraction representing zero.
+/// Convenience short-hand macro to create a zero [FractionExact](crate::fraction::fraction_exact::FractionExact).
 macro_rules! f0_e {
     () => {
         FractionExact::zero()
     };
 }
-pub use f0_e;
 
 #[macro_export]
-/// Convenience short-hand macro to create a fraction representing one.
+/// Convenience short-hand macro to create a one [FractionExact](crate::fraction::fraction_exact::FractionExact).
 macro_rules! f1_e {
     () => {
         FractionExact::one()
     };
 }
-pub use f1_e;
 
 impl std::fmt::Display for FractionExact {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -612,12 +609,8 @@ ttype_signed!(i8);
 
 #[cfg(test)]
 mod tests {
+    use crate::{One, Signed, fraction::fraction_exact::FractionExact};
     use std::ops::Neg;
-
-    use crate::{
-        ebi_number::{One, Signed},
-        fraction::fraction_exact::FractionExact,
-    };
 
     #[test]
     fn fraction_neg() {

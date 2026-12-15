@@ -7,10 +7,15 @@ static EXACT: AtomicBool = AtomicBool::new(true);
 
 /// Enables or disables exact arithmetic globally.
 /// Exact arithmetic cannot be combined with approximate arithmetic.
+///
+/// Thread-safe. Has no effect if the requested mode is compiled out.
 pub fn set_exact_globally(exact: bool) {
     EXACT.store(exact, std::sync::atomic::Ordering::Relaxed);
 }
 
+/// Returns whether the exact arithmetic is enabled globally.
+///
+/// Thread-safe.
 pub fn is_exact_globally() -> bool {
     if cfg!(any(
         all(

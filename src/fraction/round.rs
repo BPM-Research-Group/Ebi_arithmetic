@@ -1,17 +1,15 @@
+use crate::{
+    Round, Signed,
+    fraction::{
+        fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
+    },
+};
 use malachite::{
     base::num::{
         arithmetic::traits::{Ceiling, Floor},
         basic::traits::OneHalf,
     },
     rational::Rational,
-};
-
-use crate::{
-    Signed,
-    ebi_number::Round,
-    fraction::{
-        fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
-    },
 };
 
 impl Round for FractionF64 {

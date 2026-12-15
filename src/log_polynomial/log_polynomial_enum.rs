@@ -1,5 +1,5 @@
 use crate::{
-    fraction::fraction_enum::FractionEnum,
+    fraction::FractionEnum,
     log_polynomial::{
         log_polynomial_exact::LogPolynomialExact, log_polynomial_f64::LogPolynomialF64,
     },

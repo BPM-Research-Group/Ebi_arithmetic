@@ -115,7 +115,7 @@ impl Inversion for FractionMatrixEnum {
 #[cfg(test)]
 mod tests {
     use crate::{
-        fraction::{fraction_enum::FractionEnum, fraction_f64::FractionF64},
+        fraction::{FractionEnum, FractionF64},
         matrix::{
             fraction_matrix_enum::FractionMatrixEnum, fraction_matrix_exact::FractionMatrixExact,
             fraction_matrix_f64::FractionMatrixF64, inversion::Inversion,

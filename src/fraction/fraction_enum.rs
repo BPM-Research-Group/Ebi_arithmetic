@@ -1,9 +1,9 @@
 use crate::{
-    ebi_number::Zero,
-    exact::is_exact_globally,
+    Zero,
     fraction::{
         fraction_exact::FractionExact, fraction_f64::FractionF64, fraction_struct::EPSILON,
     },
+    is_exact_globally,
 };
 use anyhow::Error;
 use malachite::{
@@ -110,7 +110,7 @@ impl From<&Arc<FractionEnum>> for FractionEnum {
 }
 
 #[macro_export]
-/// Convenience short-hand macro to create fractions.
+/// Convenience short-hand macro to create an exact [FractionEnum](crate::fraction::fraction_enum::FractionEnum).
 macro_rules! f_en {
     ($e: expr) => {
         FractionEnum::from($e)
@@ -120,25 +120,22 @@ macro_rules! f_en {
         FractionEnum::from(($e, $f))
     };
 }
-pub use f_en;
 
 #[macro_export]
-/// Convenience short-hand macro to create a fraction representing zero.
+/// Convenience short-hand macro to create an exact zero [FractionEnum](crate::fraction::fraction_enum::FractionEnum).
 macro_rules! f0_en {
     () => {
         FractionEnum::zero()
     };
 }
-pub use f0_en;
 
 #[macro_export]
-/// Convenience short-hand macro to create a fraction representing one.
+/// Convenience short-hand macro to create an exact one [FractionEnum](crate::fraction::fraction_enum::FractionEnum).
 macro_rules! f1_en {
     () => {
         FractionEnum::one()
     };
 }
-pub use f1_en;
 
 impl std::fmt::Display for FractionEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -733,10 +730,7 @@ ttype_signed!(i8);
 
 #[cfg(test)]
 mod tests {
-    use crate::{
-        ebi_number::{One, Signed},
-        fraction::fraction_enum::FractionEnum,
-    };
+    use crate::{One, Signed, fraction::fraction_enum::FractionEnum};
     use std::ops::Neg;
 
     #[test]

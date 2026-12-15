@@ -1,6 +1,5 @@
 use crate::{
-    exact::MaybeExact,
-    is_exact_globally,
+    MaybeExact, is_exact_globally,
     real::{real_enum::RealEnum, real_exact::RealExact, real_f64::RealF64},
 };
 use anyhow::{Result, anyhow};

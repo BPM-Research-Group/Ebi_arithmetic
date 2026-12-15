@@ -1,10 +1,9 @@
+use crate::{FractionToReal, fraction::FractionExact};
 use anyhow::{Context, Error, anyhow};
 use hyperreal::{Rational, Real};
 use malachite::base::num::arithmetic::traits::Sign;
 use num_bigint::{BigInt, BigUint};
 use std::{cmp::Ordering, str::FromStr};
-
-use crate::{ebi_real::FractionToReal, fraction::fraction_exact::FractionExact};
 
 #[derive(Debug, PartialEq, Clone)]
 /// An exact real number.
@@ -53,8 +52,7 @@ pub(crate) fn malachite_rational_to_hyperreal_rational(
                     .unwrap()
             };
 
-            Rational::from_bigint_fraction(-BigInt::from(num), den)
-                .unwrap()
+            Rational::from_bigint_fraction(-BigInt::from(num), den).unwrap()
         }
         Ordering::Equal => Rational::zero(),
         Ordering::Greater => {
@@ -79,8 +77,7 @@ pub(crate) fn malachite_rational_to_hyperreal_rational(
                     .unwrap()
             };
 
-            Rational::from_bigint_fraction(num.into(), den)
-                .unwrap()
+            Rational::from_bigint_fraction(num.into(), den).unwrap()
         }
     }
 }

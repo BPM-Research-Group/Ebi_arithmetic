@@ -1,13 +1,12 @@
-use malachite::{Integer, Natural, base::num::basic::traits::Zero as MZero, rational::Rational};
-
 use crate::{
-    ebi_number::{Signed, Zero},
-    exact::is_exact_globally,
+    Signed, Zero,
     fraction::{
         fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
         fraction_struct::EPSILON,
     },
+    is_exact_globally,
 };
+use malachite::{Integer, Natural, base::num::basic::traits::Zero as MZero, rational::Rational};
 
 impl Zero for FractionF64 {
     fn zero() -> Self {

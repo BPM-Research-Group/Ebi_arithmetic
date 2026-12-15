@@ -1,16 +1,13 @@
-use anyhow::{Result, anyhow};
-use malachite::rational::Rational;
-use std::sync::atomic::AtomicBool;
-
 use crate::{
-    GaussJordan,
-    ebi_matrix::EbiMatrix,
-    ebi_number::{One, Zero},
+    EbiMatrix, GaussJordan, One, Zero,
     matrix::{
         fraction_matrix_enum::FractionMatrixEnum, fraction_matrix_exact::FractionMatrixExact,
         fraction_matrix_f64::FractionMatrixF64,
     },
 };
+use anyhow::{Result, anyhow};
+use malachite::rational::Rational;
+use std::sync::atomic::AtomicBool;
 
 macro_rules! gauss_jordan {
     ($self:ident) => {

@@ -1,8 +1,6 @@
 use crate::{
     Zero,
-    fraction::{
-        fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
-    },
+    fraction::{FractionEnum, FractionExact, FractionF64},
     is_exact_globally,
     log_polynomial::{
         log_polynomial_enum::LogPolynomialEnum, log_polynomial_exact::LogPolynomialExact,

@@ -1,4 +1,4 @@
-use crate::fraction::fraction_f64::FractionF64;
+use crate::fraction::FractionF64;
 use anyhow::Result;
 use std::{
     fmt::{Debug, Display},

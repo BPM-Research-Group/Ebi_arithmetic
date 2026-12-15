@@ -1,13 +1,12 @@
-use anyhow::{Result, anyhow};
-use malachite::{Integer, Natural, rational::Rational};
-
 use crate::{
-    exact::MaybeExact,
+    MaybeExact,
     fraction::{
         fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
     },
     is_exact_globally,
 };
+use anyhow::{Result, anyhow};
+use malachite::{Integer, Natural, rational::Rational};
 
 impl MaybeExact for FractionF64 {
     type Approximate = f64;

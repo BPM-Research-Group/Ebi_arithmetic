@@ -1,9 +1,9 @@
 use crate::{
-    ebi_number::{ChooseRandomly, Zero},
-    exact::{MaybeExact, is_exact_globally},
+    ChooseRandomly, MaybeExact, Zero,
     fraction::{
         fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
     },
+    is_exact_globally,
 };
 use anyhow::{Context, Result, anyhow};
 use malachite::{

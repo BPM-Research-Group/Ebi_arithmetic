@@ -1,11 +1,10 @@
-use malachite::{base::num::arithmetic::traits::Reciprocal, rational::Rational};
-
 use crate::{
-    ebi_number::Recip,
+    Recip,
     fraction::{
         fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
     },
 };
+use malachite::{base::num::arithmetic::traits::Reciprocal, rational::Rational};
 
 impl Recip for FractionF64 {
     fn recip(self) -> Self {

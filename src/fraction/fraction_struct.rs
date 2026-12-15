@@ -1,5 +1,6 @@
 //======================== set type alias based on compile flags ========================//
 
+/// A fractional number, which can be compiled to exact, approximate or (by default) user-settable mixed arithmetic.
 #[cfg(any(
     all(
         not(feature = "exactarithmetic"),
@@ -17,11 +18,10 @@ pub type Fraction = super::fraction_exact::FractionExact;
 
 //======================== fraction tools ========================//
 
-pub const APPROX_DIGITS: u64 = 5;
 pub const EPSILON: f64 = 1e-13;
 
 #[macro_export]
-/// Convenience short-hand macro to create fractions.
+/// Convenience short-hand macro to create [Fraction](crate::Fraction)s.
 macro_rules! f {
     ($e: expr) => {
         Fraction::from($e)
@@ -31,22 +31,19 @@ macro_rules! f {
         Fraction::from(($e, $f))
     };
 }
-pub use f;
 
 #[macro_export]
-/// Convenience short-hand macro to create a fraction representing zero.
+/// Convenience short-hand macro to create a [Fraction](crate::Fraction) representing zero.
 macro_rules! f0 {
     () => {
         Fraction::zero()
     };
 }
-pub use f0;
 
 #[macro_export]
-/// Convenience short-hand macro to create a fraction representing one.
+/// Convenience short-hand macro to create a [Fraction](crate::Fraction) representing one.
 macro_rules! f1 {
     () => {
         Fraction::one()
     };
 }
-pub use f1;

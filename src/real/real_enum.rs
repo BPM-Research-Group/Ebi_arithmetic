@@ -1,6 +1,6 @@
 use crate::{
-    ebi_real::FractionToReal,
-    fraction::fraction_enum::FractionEnum,
+    FractionToReal,
+    fraction::FractionEnum,
     is_exact_globally,
     real::{
         real_exact::{RealExact, malachite_rational_to_hyperreal_rational},
@@ -12,6 +12,7 @@ use hyperreal::Real;
 use std::str::FromStr;
 
 #[derive(Clone, Debug, PartialEq)]
+#[allow(clippy::large_enum_variant)]
 pub enum RealEnum {
     Exact(Real),
     Approx(f64),

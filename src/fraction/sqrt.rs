@@ -61,7 +61,7 @@ impl SqrtApproximate for f64 {
 }
 
 impl SqrtApproximate for Rational {
-    /// With credits to Cem Karan, https://github.com/rust-num/num-rational/issues/35
+    /// With credits to Cem Karan, <https://github.com/rust-num/num-rational/issues/35>
     fn approx_sqrt(&self, precision_decimals: u32) -> Result<Self>
     where
         Self: Sized,

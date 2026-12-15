@@ -1,5 +1,4 @@
-use crate::exact::MaybeExact;
-use anyhow::Result;
+use crate::{GaussJordan, MaybeExact, traits::identity_minus::IdentityMinus};
 
 pub trait EbiMatrix<T>:
     Clone + MaybeExact + IdentityMinus + GaussJordan + TryFrom<Vec<Vec<T>>> + Eq
@@ -79,26 +78,4 @@ where
 
     /// Returns a vector of the matrix
     fn to_vec(self) -> Vec<Vec<T>>;
-}
-
-pub trait IdentityMinus {
-    /// For a given matrix M, computes I-M.
-    /// The matrix does not need to be squared.
-    fn identity_minus(&mut self);
-}
-
-pub trait Inversion {
-    fn invert(self) -> Result<Self>
-    where
-        Self: Sized;
-}
-
-pub trait GaussJordan {
-    /// Applies Gaussian elimination to obtain a matrix in row echelon form.
-    fn gauss_jordan(&mut self);
-
-    /// Applies Gaussian elimination to obtain a matrix in reduced row echelon form.
-    fn gauss_jordan_reduced(self) -> Result<Self>
-    where
-        Self: Sized;
 }

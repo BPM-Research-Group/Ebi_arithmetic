@@ -1,5 +1,6 @@
 //======================== set type alias based on compile flags ========================//
-/// The fraction matrix is a matrix of fractions.
+/// A matrix of fractions, which can be compiled to exact, approximate or (by default) user-settable mixed arithmetic.
+///
 /// It applies two strategies to potentially save time for exact arithmetic matrices:
 /// - it postpones reduction of fractions to the moment of export, or a user-chosen moment.
 /// - it attempts to store values in primitives rather than BigUints at each reduction.
@@ -20,7 +21,6 @@ pub type FractionMatrix = super::fraction_matrix_exact::FractionMatrixExact;
 
 //======================== common code ========================//
 
-#[macro_export]
 macro_rules! push_columns {
     ($zero:expr, $number_of_columns_to_add:expr, $values:expr, $number_of_rows:expr, $number_of_columns:expr) => {
         for row in (0..$number_of_rows).rev() {
@@ -32,8 +32,8 @@ macro_rules! push_columns {
         }
     };
 }
+pub(crate) use push_columns;
 
-#[macro_export]
 macro_rules! pop_front_columns {
     ($number_of_columns_to_remove:expr, $values:expr, $number_of_rows:expr, $number_of_columns:expr) => {
         for row in (0..$number_of_rows).rev() {
@@ -43,14 +43,15 @@ macro_rules! pop_front_columns {
         }
     };
 }
+pub(crate) use pop_front_columns;
 
 //======================== tests ========================//
 #[cfg(test)]
 mod tests {
 
     use crate::{
-        Inversion, Zero, ebi_matrix::EbiMatrix, f, f0, fraction::fraction_struct::Fraction,
-        matrix::fraction_matrix::FractionMatrix,
+        EbiMatrix, Inversion, Zero, f, f0, fraction::fraction_struct::Fraction,
+        matrix::fraction_matrix_struct::FractionMatrix,
     };
 
     #[test]

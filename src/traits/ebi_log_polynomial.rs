@@ -1,19 +1,15 @@
 use crate::{
-    Approximate, MaybeExact, One, Zero,
-    fraction::{
-        fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
-    },
-    log::LogOf,
-    log_polynomial::{
-        log_polynomial_enum::LogPolynomialEnum, log_polynomial_exact::LogPolynomialExact,
-        log_polynomial_f64::LogPolynomialF64,
-    },
+    Approximate, LogOf, MaybeExact, One, Zero,
+    fraction::{FractionEnum, FractionExact, FractionF64},
+    log_polynomial::{LogPolynomialEnum, LogPolynomialExact, LogPolynomialF64},
 };
 use std::{
     fmt::{Debug, Display},
     ops::{AddAssign, DivAssign, MulAssign, Neg, SubAssign},
 };
 
+/// Summary trait, used to ensure a minimum baseline for implementations.
+#[allow(unused)]
 pub trait EbiLogPolynomial<T>:
     MaybeExact
     + From<T>

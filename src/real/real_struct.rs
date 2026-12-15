@@ -1,4 +1,5 @@
 //======================== set type alias based on compile flags ========================//
+/// A real number, which can be compiled to exact, approximate or (by default) user-settable mixed arithmetic.
 #[cfg(any(
     all(
         not(feature = "exactarithmetic"),

@@ -1,10 +1,7 @@
 use crate::{
-    ebi_matrix::EbiMatrix,
-    exact::MaybeExact,
-    exact::{self, is_exact_globally},
-    fraction::{
-        fraction_enum::FractionEnum, fraction_exact::FractionExact, fraction_f64::FractionF64,
-    },
+    EbiMatrix, MaybeExact,
+    fraction::{FractionEnum, FractionExact, FractionF64},
+    is_exact_globally,
     matrix::{fraction_matrix_exact::FractionMatrixExact, fraction_matrix_f64::FractionMatrixF64},
 };
 use anyhow::{Error, Result, anyhow};
@@ -19,7 +16,7 @@ pub enum FractionMatrixEnum {
 
 impl EbiMatrix<FractionEnum> for FractionMatrixEnum {
     fn new(number_of_rows: usize, number_of_columns: usize) -> Self {
-        if exact::is_exact_globally() {
+        if is_exact_globally() {
             Self::Exact(FractionMatrixExact::new(number_of_rows, number_of_columns))
         } else {
             Self::Approx(FractionMatrixF64::new(number_of_rows, number_of_columns))

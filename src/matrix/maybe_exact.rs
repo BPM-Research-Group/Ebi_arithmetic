@@ -1,6 +1,5 @@
 use crate::{
-    exact::MaybeExact,
-    is_exact_globally,
+    MaybeExact, is_exact_globally,
     matrix::{
         fraction_matrix_enum::FractionMatrixEnum, fraction_matrix_exact::FractionMatrixExact,
         fraction_matrix_f64::FractionMatrixF64,

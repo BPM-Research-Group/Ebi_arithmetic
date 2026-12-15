@@ -1,8 +1,7 @@
 use malachite::{base::num::basic::traits::One, rational::Rational};
 
 use crate::{
-    IdentityMinus,
-    ebi_matrix::EbiMatrix,
+    EbiMatrix, IdentityMinus,
     matrix::{
         fraction_matrix_enum::FractionMatrixEnum, fraction_matrix_exact::FractionMatrixExact,
         fraction_matrix_f64::FractionMatrixF64,
@@ -56,7 +55,7 @@ mod tests {
 
     use crate::{
         f_en,
-        fraction::fraction_enum::FractionEnum,
+        fraction::FractionEnum,
         matrix::{fraction_matrix_enum::FractionMatrixEnum, identity_minus::IdentityMinus},
     };
 
