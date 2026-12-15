@@ -105,6 +105,7 @@ pub mod real {
     mod div;
     mod exporter;
     mod fraction_to_real;
+    mod from;
     mod log;
     mod maybe_exact;
     mod mul;
