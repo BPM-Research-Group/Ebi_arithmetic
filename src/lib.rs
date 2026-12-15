@@ -177,3 +177,5 @@ pub use crate::traits::to_native::ToNative;
 pub use crate::traits::zero::Zero;
 pub use anyhow;
 pub use rand;
+pub use malachite;
+pub use hyperreal;
