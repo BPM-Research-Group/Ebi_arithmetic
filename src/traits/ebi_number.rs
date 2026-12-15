@@ -3,6 +3,7 @@ use crate::{
     fraction::{FractionEnum, FractionExact, FractionF64},
 };
 
+/// Summary trait, used to ensure a minimum baseline for implementations.
 pub trait EbiNumber: Zero + One + Round + Clone + ToNative + Default {}
 
 impl EbiNumber for FractionEnum {}

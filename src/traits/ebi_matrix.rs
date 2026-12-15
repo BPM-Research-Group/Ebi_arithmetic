@@ -1,5 +1,6 @@
 use crate::{GaussJordan, MaybeExact, traits::identity_minus::IdentityMinus};
 
+/// Summary trait, used to ensure a minimum baseline for implementations.
 pub trait EbiMatrix<T>:
     Clone + MaybeExact + IdentityMinus + GaussJordan + TryFrom<Vec<Vec<T>>> + Eq
 where

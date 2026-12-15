@@ -99,15 +99,18 @@ pub mod matrix {
 pub mod real {
     mod add;
     mod approximate;
+    mod div;
     mod exporter;
     mod log;
     mod maybe_exact;
+    mod mul;
     mod one;
     mod real_enum;
     mod real_exact;
     mod real_f64;
     pub(crate) mod real_struct;
     mod sqrt;
+    mod sub;
     mod zero;
 
     pub use real_enum::RealEnum;

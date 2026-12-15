@@ -5,7 +5,7 @@ use crate::{
 };
 use std::{
     fmt::Debug,
-    ops::{Add, AddAssign},
+    ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Sub, SubAssign},
 };
 
 #[allow(unused)]
@@ -36,6 +36,51 @@ pub trait EbiReal<F>:
     + AddAssign<i8>
     + Add
     + for<'a> Add<&'a Self>
+    + SubAssign
+    + for<'a> SubAssign<&'a Self>
+    + SubAssign<usize>
+    + SubAssign<u128>
+    + SubAssign<u64>
+    + SubAssign<u32>
+    + SubAssign<u16>
+    + SubAssign<u8>
+    + SubAssign<i128>
+    + SubAssign<i64>
+    + SubAssign<i32>
+    + SubAssign<i16>
+    + SubAssign<i8>
+    + Sub
+    + for<'a> Sub<&'a Self>
+    + MulAssign
+    + for<'a> MulAssign<&'a Self>
+    + MulAssign<usize>
+    + MulAssign<u128>
+    + MulAssign<u64>
+    + MulAssign<u32>
+    + MulAssign<u16>
+    + MulAssign<u8>
+    + MulAssign<i128>
+    + MulAssign<i64>
+    + MulAssign<i32>
+    + MulAssign<i16>
+    + MulAssign<i8>
+    + Mul
+    + for<'a> Mul<&'a Self>
+    + DivAssign
+    + for<'a> DivAssign<&'a Self>
+    + DivAssign<usize>
+    + DivAssign<u128>
+    + DivAssign<u64>
+    + DivAssign<u32>
+    + DivAssign<u16>
+    + DivAssign<u8>
+    + DivAssign<i128>
+    + DivAssign<i64>
+    + DivAssign<i32>
+    + DivAssign<i16>
+    + DivAssign<i8>
+    + Div
+    + for<'a> Div<&'a Self>
     + Sqrt
     + Log<Self>
 {
