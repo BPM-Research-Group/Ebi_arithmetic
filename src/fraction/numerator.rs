@@ -1,4 +1,4 @@
-use ebi_objects::malachite::{Integer, Rational, base::num::arithmetic::traits::Sign};
+use malachite::{Integer, Rational, base::num::arithmetic::traits::Sign};
 use std::cmp::Ordering;
 
 pub trait Numerator {
