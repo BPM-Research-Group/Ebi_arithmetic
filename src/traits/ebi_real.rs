@@ -82,6 +82,17 @@ pub trait EbiReal<F>:
     + for<'a> Div<&'a Self>
     + Sqrt
     + LogOf<F>
+    + LogOf<usize>
+    + LogOf<u8>
+    + LogOf<u16>
+    + LogOf<u32>
+    + LogOf<u64>
+    + LogOf<u128>
+    + LogOf<i8>
+    + LogOf<i16>
+    + LogOf<i32>
+    + LogOf<i64>
+    + LogOf<i128>
 {
 }
 

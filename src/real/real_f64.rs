@@ -1,4 +1,3 @@
-use crate::{FractionToReal, fraction::FractionF64};
 use anyhow::{Context, Error, anyhow};
 use hyperreal::Real;
 use std::str::FromStr;
@@ -26,13 +25,5 @@ impl FromStr for RealF64 {
         Ok(Self(real.to_f64_lossy().with_context(|| {
             anyhow!("Could not convert {s} into a f64 number.")
         })?))
-    }
-}
-
-impl FractionToReal for FractionF64 {
-    type O = RealF64;
-
-    fn to_real(&self) -> RealF64 {
-        RealF64(self.0)
     }
 }
