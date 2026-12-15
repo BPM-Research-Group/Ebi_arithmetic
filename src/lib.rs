@@ -40,6 +40,7 @@ pub mod fraction {
     mod to_native;
     mod zero;
 
+    pub use fraction_struct::APPROX_DIGITS;
     pub use numerator::Numerator;
     pub use choose_randomly::FractionRandomCache;
     pub use choose_randomly::FractionRandomCacheEnum;

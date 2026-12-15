@@ -19,6 +19,7 @@ pub type Fraction = super::fraction_exact::FractionExact;
 //======================== fraction tools ========================//
 
 pub const EPSILON: f64 = 1e-13;
+pub const APPROX_DIGITS: usize = 10;
 
 #[macro_export]
 /// Convenience short-hand macro to create [Fraction](crate::Fraction)s.
