@@ -40,8 +40,6 @@ pub mod fraction {
     mod to_native;
     mod zero;
 
-    pub use fraction_struct::APPROX_DIGITS;
-    pub use numerator::Numerator;
     pub use choose_randomly::FractionRandomCache;
     pub use choose_randomly::FractionRandomCacheEnum;
     pub use choose_randomly::FractionRandomCacheExact;
@@ -49,6 +47,8 @@ pub mod fraction {
     pub use fraction_enum::FractionEnum;
     pub use fraction_exact::FractionExact;
     pub use fraction_f64::FractionF64;
+    pub use fraction_struct::APPROX_DIGITS;
+    pub use numerator::Numerator;
 }
 
 /// Low-level access to store logarithms.

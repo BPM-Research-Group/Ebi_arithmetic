@@ -29,8 +29,10 @@ impl FromStr for RealF64 {
     }
 }
 
-impl FractionToReal<FractionF64> for RealF64 {
-    fn to_real(fraction: &FractionF64) -> Self {
-        Self(fraction.0)
+impl FractionToReal for FractionF64 {
+    type O = RealF64;
+
+    fn to_real(&self) -> RealF64 {
+        RealF64(self.0)
     }
 }

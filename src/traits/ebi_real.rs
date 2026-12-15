@@ -1,5 +1,5 @@
 use crate::{
-    Approximate, Exporter, FractionToReal, Log, MaybeExact, One, Sqrt, Zero,
+    Approximate, Exporter, Log, MaybeExact, One, Sqrt, Zero,
     fraction::{FractionEnum, FractionExact, FractionF64},
     real::{RealEnum, RealExact, RealF64},
 };
@@ -14,7 +14,6 @@ pub trait EbiReal<F>:
     Clone
     + Sized
     + MaybeExact
-    + FractionToReal<F>
     + One
     + Zero
     + Debug

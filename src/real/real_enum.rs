@@ -43,9 +43,11 @@ impl FromStr for RealEnum {
     }
 }
 
-impl FractionToReal<FractionEnum> for RealEnum {
-    fn to_real(fraction: &FractionEnum) -> Self {
-        match fraction {
+impl FractionToReal for FractionEnum {
+    type O = RealEnum;
+    
+    fn to_real(&self) -> RealEnum {
+        match self {
             FractionEnum::Exact(rational) => {
                 RealEnum::Exact(malachite_rational_to_hyperreal_rational(rational).into())
             }

@@ -20,10 +20,14 @@ impl FromStr for RealExact {
     }
 }
 
-impl FractionToReal<FractionExact> for RealExact {
-    fn to_real(fraction: &FractionExact) -> Self {
-        Self(malachite_rational_to_hyperreal_rational(&fraction.0).into())
+impl FractionToReal for FractionExact {
+    type O = RealExact;
+
+    fn to_real(&self) -> RealExact {
+        RealExact(malachite_rational_to_hyperreal_rational(&self.0).into())
     }
+    
+    
 }
 
 pub(crate) fn malachite_rational_to_hyperreal_rational(

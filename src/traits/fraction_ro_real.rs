@@ -1,3 +1,5 @@
-pub trait FractionToReal<T> {
-    fn to_real(fraction: &T) -> Self;
+pub trait FractionToReal {
+    type O;
+
+    fn to_real(&self) -> Self::O;
 }
