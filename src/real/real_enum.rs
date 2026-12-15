@@ -1,11 +1,6 @@
 use crate::{
-    FractionToReal,
-    fraction::FractionEnum,
     is_exact_globally,
-    real::{
-        real_exact::{RealExact, malachite_rational_to_hyperreal_rational},
-        real_f64::RealF64,
-    },
+    real::{real_exact::RealExact, real_f64::RealF64},
 };
 use anyhow::Error;
 use hyperreal::Real;
@@ -39,20 +34,6 @@ impl FromStr for RealEnum {
             Ok(RealEnum::Exact(RealExact::from_str(s)?.0))
         } else {
             Ok(RealEnum::Approx(RealF64::from_str(s)?.0))
-        }
-    }
-}
-
-impl FractionToReal for FractionEnum {
-    type O = RealEnum;
-    
-    fn to_real(&self) -> RealEnum {
-        match self {
-            FractionEnum::Exact(rational) => {
-                RealEnum::Exact(malachite_rational_to_hyperreal_rational(rational).into())
-            }
-            FractionEnum::Approx(f) => RealEnum::Approx(*f),
-            FractionEnum::CannotCombineExactAndApprox => RealEnum::CannotCombineExactAndApprox,
         }
     }
 }

@@ -1,5 +1,5 @@
 use crate::{
-    Approximate, Exporter, Log, MaybeExact, One, Sqrt, Zero,
+    Approximate, Exporter, LogOf, MaybeExact, One, Sqrt, Zero,
     fraction::{FractionEnum, FractionExact, FractionF64},
     real::{RealEnum, RealExact, RealF64},
 };
@@ -81,7 +81,7 @@ pub trait EbiReal<F>:
     + Div
     + for<'a> Div<&'a Self>
     + Sqrt
-    + Log<Self>
+    + LogOf<F>
 {
 }
 

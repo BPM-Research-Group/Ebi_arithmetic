@@ -1,6 +1,6 @@
 use anyhow::Result;
 
-pub trait Log<R> {
+pub trait Log<T> {
     /// Returns the 2-logarithm of the given argument: `log_2(argument)`.
     /// Returns an error if the argument is not positive.
     ///
@@ -8,7 +8,7 @@ pub trait Log<R> {
     /// May return an error if the argument is too large, that is, for now, cannot be represented by an u128.
     ///
     /// If a multiplication with argument is foreseen, then the n_log_n function may be more efficient.
-    fn log(self) -> Result<R>
+    fn log(self) -> Result<T>
     where
         Self: Sized;
 
@@ -17,7 +17,7 @@ pub trait Log<R> {
     ///
     /// This is a potentially expensive operation, as the prime factors of the argument may be computed.
     /// May return an error if the argument is too large, that is, for now, cannot be represented by an u128.
-    fn n_log_n(self) -> Result<R>
+    fn n_log_n(self) -> Result<T>
     where
         Self: Sized;
 }
