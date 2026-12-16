@@ -47,7 +47,7 @@ mod exact {
         where
             Self: Sized,
         {
-            RealExact::log_of(argument.0)
+            RealExact::n_log_n_of(argument.0)
         }
     }
 
